@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-
+#include <glm/glm.hpp>
+#include "shader.h"
 #include <iostream>
 
 static void framebufferSizeCallback(GLFWwindow*, int width, int height) {
@@ -49,6 +50,26 @@ int main() {
     glViewport(0, 0, fbWidth, fbHeight);
     glEnable(GL_DEPTH_TEST);
 
+    Shader shader("../shaders/basic.vert", "../shaders/basic.frag");
+
+    float verts[] = {
+        -0.5f, -0.5f, 0.0f,  0, 0, 1,  0.0f, 0.0f,
+         0.5f, -0.5f, 0.0f,  0, 0, 1,  1.0f, 0.0f,
+         0.0f,  0.5f, 0.0f,  0, 0, 1,  0.5f, 1.0f
+    };
+    unsigned int vao, vbo;
+    glGenVertexArrays(1, &vao);
+    glGenBuffers(1, &vbo);
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
+
     double lastTime = glfwGetTime();
 
     while (!glfwWindowShouldClose(window)) {
@@ -62,10 +83,19 @@ int main() {
         glClearColor(0.08f, 0.08f, 0.12f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+        shader.use();
+        shader.setMat4("model", glm::mat4(1.0f));
+        shader.setMat4("view", glm::mat4(1.0f));
+        shader.setMat4("projection", glm::mat4(1.0f));
+        glBindVertexArray(vao);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
 
+    glDeleteVertexArrays(1, &vao);
+    glDeleteBuffers(1, &vbo);
     glfwTerminate();
     return 0;
 }
