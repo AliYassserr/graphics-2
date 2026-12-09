@@ -95,7 +95,7 @@ struct Scene {
     float groundHalfSize = 10.0f;
     Bounds bounds;
     glm::vec3 playerStart{0.0f, 0.0f, 8.0f};
-    float playerStartYawDeg = 180.0f;
+    float playerStartYawDeg = -90.0f;
     DirLight dirLight;
     std::vector<PointLight> pointLights;
     std::vector<SpotLight> spotLights;
