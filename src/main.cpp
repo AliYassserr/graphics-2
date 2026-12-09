@@ -26,7 +26,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 #endif
 
-    GLFWwindow* window = glfwCreateWindow(1280, 720, "Museum 3D World", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1280, 720, "Museum", nullptr, nullptr);
     if (!window) {
         std::cerr << "Failed to create window" << std::endl;
         glfwTerminate();
