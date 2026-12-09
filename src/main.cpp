@@ -1,9 +1,11 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include "shader.h"
+#include "model.h"
 #include <iostream>
-#include "mesh.h"
+
 static void framebufferSizeCallback(GLFWwindow*, int width, int height) {
     glViewport(0, 0, width, height);
 }
@@ -51,24 +53,7 @@ int main() {
     glEnable(GL_DEPTH_TEST);
 
     Shader shader("../shaders/basic.vert", "../shaders/basic.frag");
-
-    float verts[] = {
-        -0.5f, -0.5f, 0.0f,  0, 0, 1,  0.0f, 0.0f,
-         0.5f, -0.5f, 0.0f,  0, 0, 1,  1.0f, 0.0f,
-         0.0f,  0.5f, 0.0f,  0, 0, 1,  0.5f, 1.0f
-    };
-    unsigned int vao, vbo;
-    glGenVertexArrays(1, &vao);
-    glGenBuffers(1, &vbo);
-    glBindVertexArray(vao);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_STATIC_DRAW);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
-    glEnableVertexAttribArray(1);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
-    glEnableVertexAttribArray(2);
+    Model obelisk("../assets/models/egypt/obelisk/obelisk.obj");
 
     double lastTime = glfwGetTime();
 
@@ -84,21 +69,18 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shader.use();
-        shader.setInt("hasTexture", 0);
-        shader.setVec3("diffuseColor", glm::vec3(0.9f, 0.6f, 0.2f));
-        shader.setFloat("opacity", 1.0f);
-        shader.setMat4("model", glm::mat4(1.0f));
-        shader.setMat4("view", glm::mat4(1.0f));
-        shader.setMat4("projection", glm::mat4(1.0f));
-        glBindVertexArray(vao);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        glm::mat4 projection = glm::perspective(glm::radians(45.0f), 1280.0f / 720.0f, 0.1f, 100.0f);
+        glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 5.0f, 18.0f), glm::vec3(0.0f, 4.5f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        glm::mat4 model = glm::rotate(glm::mat4(1.0f), (float)glfwGetTime() * 0.5f, glm::vec3(0.0f, 1.0f, 0.0f));
+        shader.setMat4("projection", projection);
+        shader.setMat4("view", view);
+        shader.setMat4("model", model);
+        obelisk.Draw(shader);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
 
-    glDeleteVertexArrays(1, &vao);
-    glDeleteBuffers(1, &vbo);
     glfwTerminate();
     return 0;
 }
