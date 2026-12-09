@@ -8,16 +8,43 @@ Theme: Museum | Player: human (first-person + third-person)
 - Hall 2: Natural History / Dinosaurs
 
 ## Models (8+ unique per hall, no repeats anywhere)
-Hall 1: sarcophagus, Anubis statue, obelisk, canopic jar, pharaoh mask, pedestal, glass case, torch stand, papyrus table
-Hall 2: T-rex skeleton, triceratops skull, fossil slab, ammonite fossil, volcano diorama, bench, info stand, rope posts, palm plant
+Format: OBJ + MTL + textures, converted from Sketchfab glTF. Origin at bottom centre, stands on y = 0, front faces +Z. Each model needs its own scale.
+Hall 1 (Egypt, done, in assets/models/egypt/): sarcophagus, anubis, obelisk, canopic_jar, tut_mask, glass_case (transparent, draw last), papyrus, udjat_eye
+Hall 2 (Dinosaurs, Mohamed sources): T-rex skeleton, triceratops skull, fossil slab, ammonite fossil, volcano diorama, bench, info stand, rope posts, palm plant
+Player: human model (Mohamed sources)
 
-## Interactive objects (different animation types)
+## Interactive objects (brief: four objects must be interactive; read as 4 per scene, confirm with TA)
 | Hall | Object | Animation |
 |---|---|---|
-| 1 | Sarcophagus | lid slides open (translation) |
-| 1 | Pharaoh mask | rotates (rotation) |
+| 1 | Sarcophagus | whole object slides (translation); lid is not a separate mesh |
+| 1 | Tutankhamun mask | rotates (rotation) |
+| 1 | Udjat eye | scales/pulses (scaling) |
+| 1 | Anubis | colour change (tint) |
 | 2 | T-rex skeleton | scales/pulses (scaling) |
-| 2 | Fossil slab or volcano | glow (color change) |
+| 2 | Fossil slab | colour change (tint) |
+| 2 | Volcano diorama | rotates (rotation) |
+| 2 | Info stand or bench | slides (translation) |
+
+## Horror mode
+Camera shake, light flicker, and non-interactive objects animate on their own (spin, bob). Owner: Mohamed (gameplay). Both halves read GameState.horror from src/scene.h.
+
+## Shader contract (Ali)
+Uniforms: model, view, projection, viewPos, vec3 tint (default 1,1,1, multiplies diffuse), directional light, point lights with attenuation, spot lights with cutOff and outerCutOff, intensity per light. Loader reads MTL d for opacity, enables blending, draws transparent objects last.
+
+## Ownership
+Ali: rendering (shader, lights, Model/Mesh loader, scene_egypt.cpp), owns CMakeLists.txt and main.cpp.
+Mohamed: gameplay (camera, player, movement, bounds, E-key interaction, animations, horror, scene_dino.cpp).
+Shared contract: src/scene.h.
+
+## Model credits
+- "Sarcophagus" (https://sketchfab.com/3d-models/sarcophagus-3e8028d711e7492c9e82e06449d621a9) by SenYul (https://sketchfab.com/senyul), CC-BY-NC-4.0
+- "Anubis statue" (https://sketchfab.com/3d-models/anubis-statue-e61dd206f9e14542a0bd0354c5e6faa9) by kuuvalas (https://sketchfab.com/kuuvalas), CC-BY-NC-4.0
+- "Egyptian Obelisk" (https://sketchfab.com/3d-models/egyptian-obelisk-88d990ba831648728850517056169939) by Zambur (https://sketchfab.com/Zambur), CC-BY-4.0
+- "Canopic Jar" (https://sketchfab.com/3d-models/canopic-jar-56611e8f79d341c39fbdfc75b22e896d) by Mateus Schwaab (https://sketchfab.com/Mehrus), CC-BY-4.0
+- "Tutankhamun Gold Mask" (https://sketchfab.com/3d-models/tutankhamun-gold-mask-992c57047cdf4412b970ad798d5ad0c9) by amirfiala1, CC-BY-4.0
+- "Museum Showcase - Die Vitrine" (https://sketchfab.com/3d-models/museum-showcase-die-vitrine-8ac020233ece4deabdb308e19b1453ba) by Samuel Francis Johnson (https://sketchfab.com/oneironauticus), CC-BY-4.0
+- "egyptian papyrus" (https://sketchfab.com/3d-models/egyptian-papyrus-7f2250beb53c4f4c9be2c5f1f652af06) by Austin Beaulier (https://sketchfab.com/Austin.Beaulier), Sketchfab Standard
+- "Udjat Eye of Ra, 1297-1185 BCE" (https://sketchfab.com/3d-models/udjat-eye-of-ra-1297-1185-bce-7300d219ed944585ace4b2509bef4f6e) by Minneapolis Institute of Art (https://sketchfab.com/artsmia), CC0-1.0
 
 ## Lights per hall
 Directional (ambient museum light), Point (torch / volcano), Spot (exhibit light)

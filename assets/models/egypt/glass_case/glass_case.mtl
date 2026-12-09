@@ -1,0 +1,17 @@
+newmtl VitriMat
+Ns 16.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.2 0.2 0.2
+d 1.0
+illum 2
+map_Kd textures/VitriMat_baseColor.jpeg
+
+newmtl Architectural_Glass
+Ns 128.0
+Ka 0.66 0.77 0.85
+Kd 0.66 0.77 0.85
+Ks 0.8 0.8 0.8
+d 0.25
+illum 2
+

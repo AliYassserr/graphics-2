@@ -1,0 +1,8 @@
+newmtl model_Material_u1_v1
+Ns 8.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.05 0.05 0.05
+d 1.0
+illum 2
+map_Kd textures/model_Material_u1_v1_baseColor.jpeg

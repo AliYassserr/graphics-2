@@ -1,0 +1,53 @@
+newmtl Default_150150150
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 0.59 0.59 0.59
+Ks 0.1 0.1 0.1
+d 1.0
+illum 2
+
+newmtl tut_mask_back
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd textures/tut_mask_back_baseColor.jpeg
+
+newmtl tutmask_bearded
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd textures/tutmask_bearded_baseColor.jpeg
+
+newmtl tutmask_bigears
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd textures/tutmask_bigears_baseColor.jpeg
+
+newmtl tutmask_front_and_side_no_beard
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd textures/tutmask_front_and_side_no_beard_baseColor.jpeg
+
+newmtl tutmask_front_no_beard_ears_or_snake
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd textures/tutmask_front_no_beard_ears_or_snake_baseColor.jpeg
+

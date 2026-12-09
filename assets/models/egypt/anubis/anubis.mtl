@@ -1,0 +1,27 @@
+newmtl blue
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.1 0.1 0.1
+d 1.0
+illum 2
+map_Kd textures/blue_baseColor.jpeg
+
+newmtl gold
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.1 0.1 0.1
+d 1.0
+illum 2
+map_Kd textures/gold_baseColor.jpeg
+
+newmtl material
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.1 0.1 0.1
+d 1.0
+illum 2
+map_Kd textures/material_baseColor.jpeg
+
