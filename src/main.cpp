@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 #include "shader.h"
 #include <iostream>
-
+#include "mesh.h"
 static void framebufferSizeCallback(GLFWwindow*, int width, int height) {
     glViewport(0, 0, width, height);
 }
@@ -84,6 +84,9 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shader.use();
+        shader.setInt("hasTexture", 0);
+        shader.setVec3("diffuseColor", glm::vec3(0.9f, 0.6f, 0.2f));
+        shader.setFloat("opacity", 1.0f);
         shader.setMat4("model", glm::mat4(1.0f));
         shader.setMat4("view", glm::mat4(1.0f));
         shader.setMat4("projection", glm::mat4(1.0f));
