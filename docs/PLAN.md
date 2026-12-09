@@ -31,6 +31,14 @@ Camera shake, light flicker, and non-interactive objects animate on their own (s
 ## Shader contract (Ali)
 Uniforms: model, view, projection, viewPos, vec3 tint (default 1,1,1, multiplies diffuse), directional light, point lights with attenuation, spot lights with cutOff and outerCutOff, intensity per light. Loader reads MTL d for opacity, enables blending, draws transparent objects last.
 
+## scene.h conventions
+- One world unit = one metre. Models stand on y = 0 and face +Z. Player is about 1.7 tall.
+- Always use objectModelMatrix(obj) from scene.h. Order: translate, rotate Y, rotate X, rotate Z, scale. Never rebuild it elsewhere.
+- Interaction animations write animOffset, animRotationDeg, animScale, tint and reset them afterwards. Horror writes horrorOffset, horrorRotationDeg, horrorScale only, so resetting one never wipes the other.
+- interactCamOffset and interactCamTargetOffset are relative to the object position and rotate with the object's Y rotation. Use interactCamPosition(obj) and interactCamTarget(obj).
+- playerStartYawDeg is the spawn heading (180 faces -Z, into the hall from +Z).
+- Egypt model heights in units before scaling: tut_mask 115, canopic_jar 16.7, obelisk 9.1, sarcophagus 5.9, glass_case 2.6, anubis 1.8, udjat_eye 0.5, papyrus 2.1 wide 4.3. Set scales in scene_egypt.cpp first (mask about 0.01 to fit in the case), then choose interaction ranges.
+
 ## Ownership
 Ali: rendering (shader, lights, Model/Mesh loader, scene_egypt.cpp), owns CMakeLists.txt and main.cpp.
 Mohamed: gameplay (camera, player, movement, bounds, E-key interaction, animations, horror, scene_dino.cpp).
