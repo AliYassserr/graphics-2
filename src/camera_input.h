@@ -4,6 +4,7 @@
 #include "camera.h"
 #include "player.h"
 #include "scene.h"
+#include "view_modes.h"
 
 const float ARROW_TURN_SPEED = 90.0f;
 const float THIRD_PERSON_DISTANCE = 2.5f;
@@ -28,6 +29,22 @@ inline void playerKeyCallback(GLFWwindow* window, int key, int /*scancode*/, int
 
     case GLFW_KEY_C:
         g_thirdPerson = !g_thirdPerson;
+        break;
+
+    case GLFW_KEY_1:
+        setViewMode(VIEW_TOP, g_thirdPerson);
+        break;
+
+    case GLFW_KEY_2:
+        setViewMode(VIEW_FRONT, g_thirdPerson);
+        break;
+
+    case GLFW_KEY_3:
+        setViewMode(VIEW_SIDE, g_thirdPerson);
+        break;
+
+    case GLFW_KEY_4:
+        setViewMode(VIEW_NORMAL, g_thirdPerson);
         break;
     }
 }
