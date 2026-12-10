@@ -6,6 +6,8 @@
 #include "scene.h"
 #include "view_modes.h"
 #include "interaction.h"
+#include "horror.h"
+#include "scene_switch.h"
 
 const float ARROW_TURN_SPEED = 90.0f;
 const float THIRD_PERSON_DISTANCE = 2.5f;
@@ -23,11 +25,19 @@ inline bool g_interactPressed = false;
 inline void playerKeyCallback(GLFWwindow* window, int key, int /*scancode*/, int action, int /*mods*/)
 {
     if (action != GLFW_PRESS) return;
-    if (interactionActive() && key != GLFW_KEY_ESCAPE) return;
+    if (interactionActive() && key != GLFW_KEY_ESCAPE && key != GLFW_KEY_H && key != GLFW_KEY_TAB) return;
 
     switch (key) {
     case GLFW_KEY_ESCAPE:
         glfwSetWindowShouldClose(window, true);
+        break;
+
+    case GLFW_KEY_H:
+        g_horror = !g_horror;
+        break;
+
+    case GLFW_KEY_TAB:
+        g_switchPressed = true;
         break;
 
     case GLFW_KEY_E:

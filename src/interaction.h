@@ -171,6 +171,15 @@ inline void updateInteraction(Scene& scene, const Camera& camera, float deltaTim
     }
 }
 
+inline void cancelInteraction(Scene& scene)
+{
+    if (interactionActive())
+        resetObject(scene.objects[g_interactObject]);
+    g_interactState = INTERACT_IDLE;
+    g_interactObject = -1;
+    g_interactTimer = 0.0f;
+}
+
 inline glm::mat4 interactionViewMatrix()
 {
     return glm::lookAt(g_interactEye, g_interactTarget, glm::vec3(0.0f, 1.0f, 0.0f));
