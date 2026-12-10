@@ -4,7 +4,7 @@ static SceneObject makeObject(const std::string& name, const std::string& folder
 {
     SceneObject object;
     object.name = name;
-    object.modelPath = "../assets/models/dino/" + folder + "/" + folder + ".obj";
+    object.modelPath = "assets/models/dino/" + folder + "/" + folder + ".obj";
     object.position = position;
     object.rotationDeg = glm::vec3(0.0f, rotationY, 0.0f);
     object.scale = glm::vec3(scale);
