@@ -1,0 +1,11 @@
+Model Information:
+* title:	Old Egg
+* source:	https://sketchfab.com/3d-models/old-egg-c01cdbdceda842b3be5d63b57de2d3f8
+* author:	Ret.ouchs (https://sketchfab.com/ret.ouchs)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Old Egg" (https://sketchfab.com/3d-models/old-egg-c01cdbdceda842b3be5d63b57de2d3f8) by Ret.ouchs (https://sketchfab.com/ret.ouchs) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,89 @@
+newmtl MI_MZRa_Monstera_B07a1
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Monstera_B07a1_baseColor.png
+
+newmtl MI_MZRa_Monstera_B07b
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Monstera_B07b_baseColor.jpeg
+
+newmtl MI_MZRa_Monstera_B07a2
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Monstera_B07a2_baseColor.png
+
+newmtl MI_MZRa_Fern_B051
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Fern_B051_baseColor.png
+
+newmtl MI_MZRa_Fern_B053
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Fern_B053_baseColor.png
+
+newmtl MI_MZRa_Fern_B052
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Fern_B052_baseColor.png
+
+newmtl MI_MZRa_Banana_B09b
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Banana_B09b_baseColor.jpeg
+
+newmtl MI_MZRa_Banana_B09a
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Banana_B09a_baseColor.png
+
+newmtl MI_MZRa_Palm_B08a
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Palm_B08a_baseColor.png
+
+newmtl MI_MZRa_Palm_B08b
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_MZRa_Palm_B08b_baseColor.jpeg
