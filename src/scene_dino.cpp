@@ -57,4 +57,23 @@ void buildDinoScene(Scene& scene)
     SceneObject sign = makeObject("Museum sign", "museum_sign", glm::vec3(4.5f, 0.0f, -9.2f), -90.0f, 0.4f);
     sign.horrorAnimates = true;
     scene.objects.push_back(sign);
+        scene.pointLights.clear();
+    scene.spotLights.clear();
+
+    scene.dirLight.direction = glm::vec3(0.2f, -1.0f, 0.3f);
+    scene.dirLight.color = glm::vec3(0.75f, 0.85f, 1.0f);
+    scene.dirLight.intensity = 0.8f;
+
+    PointLight lava;
+    lava.position = glm::vec3(-6.5f, 2.2f, 4.5f);
+    lava.color = glm::vec3(1.0f, 0.4f, 0.1f);
+    lava.intensity = 3.0f;
+    scene.pointLights.push_back(lava);
+
+    SpotLight exhibit;
+    exhibit.position = glm::vec3(0.0f, 5.5f, -2.0f);
+    exhibit.direction = glm::normalize(glm::vec3(0.0f, -5.5f, -3.0f));
+    exhibit.color = glm::vec3(1.0f, 0.95f, 0.85f);
+    exhibit.intensity = 3.5f;
+    scene.spotLights.push_back(exhibit);
 }
