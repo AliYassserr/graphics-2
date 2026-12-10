@@ -68,13 +68,7 @@ int main() {
     Shader shader("shaders/basic.vert", "shaders/basic.frag");
     std::vector<Scene> scenes(2);
     buildDinoScene(scenes[0]);
-    scenes[1].name = "Egypt (stand-in)";
-    SceneObject obelisk;
-    obelisk.name = "Obelisk";
-    obelisk.modelPath = "assets/models/egypt/obelisk/obelisk.obj";
-    obelisk.scale = glm::vec3(0.35f);
-    obelisk.horrorAnimates = true;
-    scenes[1].objects.push_back(obelisk);
+    buildEgyptScene(scenes[1]);
 
     std::map<std::string, std::unique_ptr<Model>> models;
     for (const Scene& s : scenes)
@@ -145,4 +139,4 @@ int main() {
     ImGui::DestroyContext();
     glfwTerminate();
     return 0;
-}
+}

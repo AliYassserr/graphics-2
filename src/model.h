@@ -9,7 +9,7 @@
 #include <assimp/postprocess.h>
 
 // stb_image.h is a single-header image loader. It must have its
-// implementation compiled exactly ONCE in the whole project — this file is
+// implementation compiled exactly ONCE in the whole project ï¿½ this file is
 // where that happens via STB_IMAGE_IMPLEMENTATION. If you #include
 // <stb_image.h> anywhere else, do NOT define STB_IMAGE_IMPLEMENTATION again,
 // or you'll get "LNK2005: already defined" linker errors.
@@ -38,12 +38,29 @@ public:
         loadModel(path);
     }
 
-    void Draw(Shader& shader)
+        void Draw(Shader& shader)
     {
+        bool hasTransparent = false;
         for (unsigned int i = 0; i < meshes.size(); i++)
-            meshes[i].Draw(shader);
+        {
+            if (meshes[i].opacity >= 1.0f)
+                meshes[i].Draw(shader);
+            else
+                hasTransparent = true;
+        }
+        if (!hasTransparent)
+            return;
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDepthMask(GL_FALSE);
+        for (unsigned int i = 0; i < meshes.size(); i++)
+        {
+            if (meshes[i].opacity < 1.0f)
+                meshes[i].Draw(shader);
+        }
+        glDepthMask(GL_TRUE);
+        glDisable(GL_BLEND);
     }
-
 private:
     void loadModel(const std::string& path)
     {
@@ -115,18 +132,24 @@ private:
             for (unsigned int j = 0; j < face.mNumIndices; j++)
                 indices.push_back(face.mIndices[j]);
         }
-
+                glm::vec3 diffuseColor(1.0f);
+        float opacity = 1.0f;
         if (mesh->mMaterialIndex >= 0)
         {
             aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
+                        aiColor3D kd(1.0f, 1.0f, 1.0f);
+            if (material->Get(AI_MATKEY_COLOR_DIFFUSE, kd) == AI_SUCCESS)
+                diffuseColor = glm::vec3(kd.r, kd.g, kd.b);
+            float d = 1.0f;
+            if (material->Get(AI_MATKEY_OPACITY, d) == AI_SUCCESS)
+                opacity = d;
             auto diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
             textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
             auto specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
             textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
         }
 
-        return Mesh(vertices, indices, textures);
-    }
+        return Mesh(vertices, indices, textures, diffuseColor, opacity);    }
 
     std::vector<Texture> loadMaterialTextures(aiMaterial* mat, aiTextureType type, const std::string& typeName)
     {

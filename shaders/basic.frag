@@ -6,9 +6,15 @@ struct Material {
     sampler2D texture_diffuse1;
 };
 uniform Material material;
+uniform int hasTexture;
+uniform vec3 diffuseColor;
+uniform float opacity;
 uniform vec3 tint;
 
 void main()
 {
-    FragColor = texture(material.texture_diffuse1, TexCoords) * vec4(tint, 1.0);
+    vec4 base = hasTexture == 1 ? texture(material.texture_diffuse1, TexCoords) : vec4(diffuseColor, 1.0);
+    if (base.a < 0.5)
+        discard;
+    FragColor = vec4(base.rgb * tint, opacity);
 }
