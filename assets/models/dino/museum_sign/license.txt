@@ -1,0 +1,11 @@
+Model Information:
+* title:	Museum Sign
+* source:	https://sketchfab.com/3d-models/museum-sign-184739e8725a49ebb2366461a7c06299
+* author:	irons3th (https://sketchfab.com/irons3th)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Museum Sign" (https://sketchfab.com/3d-models/museum-sign-184739e8725a49ebb2366461a7c06299) by irons3th (https://sketchfab.com/irons3th) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
