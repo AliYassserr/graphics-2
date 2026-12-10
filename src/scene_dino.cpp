@@ -11,6 +11,15 @@ static SceneObject makeObject(const std::string& name, const std::string& folder
     return object;
 }
 
+static void makeInteractive(SceneObject& object, InteractionType type, float range, float angleDeg, glm::vec3 camOffset, glm::vec3 camTargetOffset)
+{
+    object.interaction = type;
+    object.interactRange = range;
+    object.interactAngleDeg = angleDeg;
+    object.interactCamOffset = camOffset;
+    object.interactCamTargetOffset = camTargetOffset;
+}
+
 void buildDinoScene(Scene& scene)
 {
     scene.name = "Dinosaurs";
@@ -20,13 +29,21 @@ void buildDinoScene(Scene& scene)
     scene.playerStartYawDeg = -90.0f;
     scene.objects.clear();
 
-    scene.objects.push_back(makeObject("T-Rex skeleton", "trex", glm::vec3(0.0f, 0.0f, -5.0f), 90.0f, 1.0f));
+    SceneObject trex = makeObject("T-Rex skeleton", "trex", glm::vec3(0.0f, 0.0f, -5.0f), 90.0f, 1.0f);
+    makeInteractive(trex, InteractionType::Scale, 6.0f, 30.0f, glm::vec3(-10.0f, 2.6f, 0.0f), glm::vec3(0.0f, 2.0f, 0.0f));
+    scene.objects.push_back(trex);
     scene.objects.push_back(makeObject("Triceratops skull", "triceratops", glm::vec3(-6.5f, 0.0f, -1.0f), 45.0f, 0.35f));
-    scene.objects.push_back(makeObject("Fossil skeleton", "fossil", glm::vec3(7.0f, 0.0f, -1.0f), 90.0f, 0.5f));
-    scene.objects.push_back(makeObject("Volcano", "volcano", glm::vec3(-6.5f, 0.0f, 4.5f), 0.0f, 1.5f));
+    SceneObject fossil = makeObject("Fossil skeleton", "fossil", glm::vec3(7.0f, 0.0f, -1.0f), 90.0f, 0.5f);
+    makeInteractive(fossil, InteractionType::ColorChange, 4.0f, 35.0f, glm::vec3(0.0f, 1.8f, -4.2f), glm::vec3(0.0f, 0.9f, 0.0f));
+    scene.objects.push_back(fossil);
+    SceneObject volcano = makeObject("Volcano", "volcano", glm::vec3(-6.5f, 0.0f, 4.5f), 0.0f, 1.5f);
+    makeInteractive(volcano, InteractionType::Rotate, 4.0f, 40.0f, glm::vec3(2.6f, 2.4f, 2.6f), glm::vec3(0.0f, 0.3f, 0.0f));
+    scene.objects.push_back(volcano);
     scene.objects.push_back(makeObject("Ammonite", "ammonite", glm::vec3(5.0f, 0.0f, 4.5f), 0.0f, 4.0f));
     scene.objects.push_back(makeObject("Dinosaur egg", "egg", glm::vec3(6.5f, 0.0f, 4.5f), 0.0f, 0.06f));
-    scene.objects.push_back(makeObject("Bench", "bench", glm::vec3(0.0f, 0.0f, 3.0f), 0.0f, 0.55f));
+    SceneObject bench = makeObject("Bench", "bench", glm::vec3(0.0f, 0.0f, 3.0f), 0.0f, 0.55f);
+    makeInteractive(bench, InteractionType::Translate, 3.0f, 40.0f, glm::vec3(0.0f, 1.6f, 3.2f), glm::vec3(0.0f, 0.4f, 0.0f));
+    scene.objects.push_back(bench);
     scene.objects.push_back(makeObject("Rope barrier", "rope_barrier", glm::vec3(0.0f, 0.0f, -1.5f), 0.0f, 0.6f));
     scene.objects.push_back(makeObject("Plants", "plants", glm::vec3(-7.0f, 0.0f, -7.5f), 0.0f, 0.4f));
     scene.objects.push_back(makeObject("Museum sign", "museum_sign", glm::vec3(4.5f, 0.0f, -9.2f), -90.0f, 0.4f));
