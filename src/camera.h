@@ -90,6 +90,23 @@ public:
         updateCameraVectors();
     }
 
+    void FollowFirstPerson(glm::vec3 eyePosition, float yaw, float pitch)
+    {
+        Position = eyePosition;
+        Yaw = yaw;
+        Pitch = pitch;
+        updateCameraVectors();
+    }
+
+    void FollowThirdPerson(glm::vec3 playerPosition, float yaw, float pitch, float distance, float height, float shoulder)
+    {
+        Yaw = yaw;
+        Pitch = pitch;
+        updateCameraVectors();
+        glm::vec3 flatFront = glm::normalize(glm::vec3(Front.x, 0.0f, Front.z));
+        Position = playerPosition + WorldUp * height - flatFront * distance + Right * shoulder;
+    }
+
     // processes input received from a mouse input system. Expects the offset value in both the x and y direction.
     void ProcessMouseMovement(float xoffset, float yoffset, GLboolean constrainPitch = true)
     {
