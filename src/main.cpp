@@ -1,6 +1,9 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include "shader.h"
+#include "model.h"
 #include <iostream>
 
 static void framebufferSizeCallback(GLFWwindow*, int width, int height) {
@@ -49,6 +52,9 @@ int main() {
     glViewport(0, 0, fbWidth, fbHeight);
     glEnable(GL_DEPTH_TEST);
 
+    Shader shader("../shaders/basic.vert", "../shaders/basic.frag");
+    Model obelisk("../assets/models/egypt/obelisk/obelisk.obj");
+
     double lastTime = glfwGetTime();
 
     while (!glfwWindowShouldClose(window)) {
@@ -61,6 +67,15 @@ int main() {
 
         glClearColor(0.08f, 0.08f, 0.12f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        shader.use();
+        glm::mat4 projection = glm::perspective(glm::radians(45.0f), 1280.0f / 720.0f, 0.1f, 100.0f);
+        glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 5.0f, 18.0f), glm::vec3(0.0f, 4.5f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        glm::mat4 model = glm::rotate(glm::mat4(1.0f), (float)glfwGetTime() * 0.5f, glm::vec3(0.0f, 1.0f, 0.0f));
+        shader.setMat4("projection", projection);
+        shader.setMat4("view", view);
+        shader.setMat4("model", model);
+        obelisk.Draw(shader);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
