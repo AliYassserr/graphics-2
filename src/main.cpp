@@ -52,8 +52,8 @@ int main() {
     glViewport(0, 0, fbWidth, fbHeight);
     glEnable(GL_DEPTH_TEST);
 
-    Shader shader("../shaders/basic.vert", "../shaders/basic.frag");
-    Model obelisk("../assets/models/egypt/obelisk/obelisk.obj");
+    Shader shader("shaders/basic.vert", "shaders/basic.frag");
+    Model obelisk("assets/models/egypt/obelisk/obelisk.obj");
 
     double lastTime = glfwGetTime();
 
