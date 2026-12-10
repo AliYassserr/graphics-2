@@ -10,9 +10,8 @@ class Environment {
 public:
     std::vector<Mesh> floor;
     std::vector<Mesh> walls;
-
-    Environment(const Scene& scene, const std::string& floorFile, const std::string& wallFile, float wallHeight = 5.0f, float tile = 4.0f)
-    {
+    std::vector<Mesh> roof;
+    Environment(const Scene& scene, const std::string& floorFile, const std::string& wallFile, float wallHeight = 6.0f, float tile = 4.0f)    {
         std::string dir = "assets/textures";
         Texture ft;
         ft.id = TextureFromFile(floorFile.c_str(), dir);
@@ -48,15 +47,22 @@ public:
             glm::vec3(b.maxX, 0.0f, b.minZ), glm::vec3(b.maxX, 0.0f, b.maxZ),
             glm::vec3(b.maxX, wallHeight, b.maxZ), glm::vec3(b.maxX, wallHeight, b.minZ),
             glm::vec3(-1.0f, 0.0f, 0.0f), d / tile, wallHeight / tile, wt));
+        roof.push_back(makeQuad(
+            glm::vec3(b.minX, wallHeight, b.minZ), glm::vec3(b.maxX, wallHeight, b.minZ),
+            glm::vec3(b.maxX, wallHeight, b.maxZ), glm::vec3(b.minX, wallHeight, b.maxZ),
+            glm::vec3(0.0f, -1.0f, 0.0f), w / tile, d / tile, wt));
     }
 
-    void Draw(Shader& shader, bool withWalls)
+        void Draw(Shader& shader, bool withWalls)
     {
         shader.setMat4("model", glm::mat4(1.0f));
         shader.setVec3("tint", glm::vec3(1.0f));
         for (auto& m : floor) m.Draw(shader);
         if (withWalls)
+        {
             for (auto& m : walls) m.Draw(shader);
+            for (auto& m : roof) m.Draw(shader);
+        }
     }
 
 private:
