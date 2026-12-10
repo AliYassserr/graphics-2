@@ -60,4 +60,20 @@ void buildEgyptScene(Scene& scene)
     SceneObject glassCase = makeObject("Glass case", "glass_case", glm::vec3(6.0f, 0.0f, -4.0f), 0.0f, 1.0f);
     glassCase.transparent = true;
     scene.objects.push_back(glassCase);
+        scene.dirLight.direction = glm::vec3(-0.3f, -1.0f, -0.4f);
+    scene.dirLight.color = glm::vec3(1.0f, 0.95f, 0.85f);
+    scene.dirLight.intensity = 1.0f;
+
+    PointLight torch;
+    torch.position = glm::vec3(-5.0f, 2.5f, -2.0f);
+    torch.color = glm::vec3(1.0f, 0.55f, 0.2f);
+    torch.intensity = 2.0f;
+    scene.pointLights.push_back(torch);
+
+    SpotLight exhibit;
+    exhibit.position = glm::vec3(0.0f, 5.0f, -6.0f);
+    exhibit.direction = glm::vec3(0.0f, -1.0f, 0.0f);
+    exhibit.color = glm::vec3(1.0f);
+    exhibit.intensity = 3.0f;
+    scene.spotLights.push_back(exhibit);
 }
