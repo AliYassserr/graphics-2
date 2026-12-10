@@ -1,0 +1,80 @@
+newmtl makeup
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/makeup_baseColor.png
+
+newmtl lips
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/lips_baseColor.png
+
+newmtl hair
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/hair_baseColor.png
+
+newmtl nails
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/nails_baseColor.png
+
+newmtl shoes
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/shoes_baseColor.png
+
+newmtl skin
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/skin_baseColor.png
+
+newmtl clothing
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/clothing_baseColor.png
+
+newmtl pupils
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/pupils_baseColor.png
+
+newmtl eyes
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/eyes_baseColor.png

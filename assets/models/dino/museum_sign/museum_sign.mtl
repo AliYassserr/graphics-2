@@ -1,0 +1,26 @@
+newmtl Material
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/Material_baseColor.jpeg
+
+newmtl MI_RedLight_inst
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_RedLight_inst_baseColor.png
+
+newmtl MI_Hideout_Museum_Sign
+Ns 32.0
+Ka 1.0 1.0 1.0
+Kd 1.0000 1.0000 1.0000
+Ks 0.1 0.1 0.1
+d 1.0000
+illum 2
+map_Kd textures/MI_Hideout_Museum_Sign_baseColor.jpeg

@@ -53,6 +53,17 @@ Shared contract: src/scene.h.
 - "Museum Showcase - Die Vitrine" (https://sketchfab.com/3d-models/museum-showcase-die-vitrine-8ac020233ece4deabdb308e19b1453ba) by Samuel Francis Johnson (https://sketchfab.com/oneironauticus), CC-BY-4.0
 - "egyptian papyrus" (https://sketchfab.com/3d-models/egyptian-papyrus-7f2250beb53c4f4c9be2c5f1f652af06) by Austin Beaulier (https://sketchfab.com/Austin.Beaulier), Sketchfab Standard
 - "Udjat Eye of Ra, 1297-1185 BCE" (https://sketchfab.com/3d-models/udjat-eye-of-ra-1297-1185-bce-7300d219ed944585ace4b2509bef4f6e) by Minneapolis Institute of Art (https://sketchfab.com/artsmia), CC0-1.0
+- "Tyrannosaurus Rex skeleton" (https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95) by Rigsters (https://sketchfab.com/rigsters), CC-BY-4.0
+- "Triceratops Skull" (https://sketchfab.com/3d-models/triceratops-skull-00099fa513df45a8a6e1f70013e0f695) by James (https://sketchfab.com/james), CC-BY-4.0
+- "Ammonite, Science Zone UK" (https://sketchfab.com/3d-models/ammonite-science-zone-uk-d0c620986bf142bd9ccdae83bc83a59e) by Thomas Flynn (https://sketchfab.com/nebulousflynn), CC-BY-4.0
+- "Bench" (https://sketchfab.com/3d-models/bench-650da2a0bad0426dac2ad5bfc3e5df20) by local.yany (https://sketchfab.com/local.yany), CC-BY-4.0
+- "Museum Sign" (https://sketchfab.com/3d-models/museum-sign-184739e8725a49ebb2366461a7c06299) by irons3th (https://sketchfab.com/irons3th), CC-BY-4.0
+- "Rope Barrier" (https://sketchfab.com/3d-models/rope-barrier-72f49afbd0a2408690874f3bd8f9ef05) by MaX3Dd (https://sketchfab.com/MaX3Dd), Sketchfab Standard
+- "Tropical Plants Pack M02P" (https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0) by MozzarellaARC (https://sketchfab.com/mozzarellaARC), CC-BY-4.0
+- "Volcano V1" (https://sketchfab.com/3d-models/volcano-v1-cf92d35ac0c34b71a44870959ed3abc3) by JayT3D (https://sketchfab.com/beardyjosh), CC-BY-4.0
+- "Dinosaur Fossil Skeletons (high-poly & low-poly)" (https://sketchfab.com/3d-models/dinosaur-fossil-skeletons-high-poly-low-poly-3d2223f629c946db8f24ba305c41c08f) by Jungle Jim (https://sketchfab.com/jungle_jim), CC-BY-4.0, low-poly version used
+- "Old Egg" (https://sketchfab.com/3d-models/old-egg-c01cdbdceda842b3be5d63b57de2d3f8) by Ret.ouchs (https://sketchfab.com/ret.ouchs), CC-BY-4.0
+- "Low Poly Male" (https://sketchfab.com/3d-models/low-poly-male-7d601a034c1c45e68151bddf386e48b3) by Loves_Art (https://sketchfab.com/Loves_Art), CC-BY-4.0, player model
 
 ## Lights per hall
 Directional (ambient museum light), Point (torch / volcano), Spot (exhibit light)
