@@ -13,6 +13,8 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include "environment.h"
+
 static void framebufferSizeCallback(GLFWwindow*, int width, int height) {
     glViewport(0, 0, width, height);
 }
@@ -86,6 +88,7 @@ static void sendLights(Shader& shader, const Scene& scene, float flicker)
         shader.setVec3("spotLight.specular", glm::vec3(0.0f));
     }
 }
+static float g_lightLevel = 1.0f;
 int main() {
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW" << std::endl;
@@ -131,6 +134,9 @@ int main() {
     Shader shader("shaders/museum.vert", "shaders/museum.frag");    std::vector<Scene> scenes(2);
     buildDinoScene(scenes[0]);
     buildEgyptScene(scenes[1]);
+    std::vector<Environment> environments;
+    environments.emplace_back(scenes[0], "floor_rock.jpg", "wall_moss.jpg");
+    environments.emplace_back(scenes[1], "floor_sand.jpg", "wall_sandstone.jpg");
 
     std::map<std::string, std::unique_ptr<Model>> models;
     for (const Scene& s : scenes)
@@ -155,6 +161,9 @@ int main() {
         updateSceneSwitch(scenes, player);
         Scene& scene = scenes[g_activeScene];
         processPlayerInput(window, player, camera, scene, deltaTime);
+        if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS) g_lightLevel += deltaTime;
+        if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS) g_lightLevel -= deltaTime;
+        g_lightLevel = glm::clamp(g_lightLevel, 0.0f, 2.0f);
         updateHorrorObjects(scene, time);
 
         ImGui_ImplOpenGL3_NewFrame();
@@ -178,12 +187,13 @@ int main() {
         shader.setMat4("projection", projection);
         shader.setMat4("view", view);
         shader.setVec3("viewPos", interactionActive() ? g_interactEye : camera.Position);
-        sendLights(shader, scene, flicker);
-        for (const SceneObject& object : scene.objects) {
+        float pulse = 0.9f + 0.1f * sin(time * 1.3f);
+        sendLights(shader, scene, flicker * g_lightLevel * pulse);        for (const SceneObject& object : scene.objects) {
             shader.setMat4("model", objectModelMatrix(object));
             shader.setVec3("tint", object.tint);
             models[object.modelPath]->Draw(shader);
         }
+        environments[g_activeScene].Draw(shader, g_viewMode == VIEW_NORMAL);
 
         if (g_thirdPerson || g_viewMode != VIEW_NORMAL) {
             shader.setMat4("model", player.GetModelMatrix());
