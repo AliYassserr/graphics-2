@@ -53,6 +53,10 @@ void buildEgyptScene(Scene& scene)
     jar.horrorAnimates = true;
     scene.objects.push_back(jar);
 
+    SceneObject column = makeObject("Egyptian column", "egyptian_column", glm::vec3(6.0f, 0.0f, 3.0f), 0.0f, 0.5f);
+    column.horrorAnimates = true;
+    scene.objects.push_back(column);
+
     SceneObject papyrus = makeObject("Papyrus", "papyrus", glm::vec3(-9.5f, 0.6f, 0.0f), 90.0f, 0.6f);
     papyrus.horrorAnimates = true;
     scene.objects.push_back(papyrus);

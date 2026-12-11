@@ -64,6 +64,7 @@ Shared contract: src/scene.h.
 - "Dinosaur Fossil Skeletons (high-poly & low-poly)" (https://sketchfab.com/3d-models/dinosaur-fossil-skeletons-high-poly-low-poly-3d2223f629c946db8f24ba305c41c08f) by Jungle Jim (https://sketchfab.com/jungle_jim), CC-BY-4.0, low-poly version used
 - "Old Egg" (https://sketchfab.com/3d-models/old-egg-c01cdbdceda842b3be5d63b57de2d3f8) by Ret.ouchs (https://sketchfab.com/ret.ouchs), CC-BY-4.0
 - "Low Poly Male" (https://sketchfab.com/3d-models/low-poly-male-7d601a034c1c45e68151bddf386e48b3) by Loves_Art (https://sketchfab.com/Loves_Art), CC-BY-4.0, player model
+- "Egyptian Column" (https://sketchfab.com/3d-models/egyptian-column-288240111c3e4d68867b932448db1bb4) by miholecz (https://sketchfab.com/miholecz), CC-BY-NC-4.0
 
 ## Lights per hall
 Directional (ambient museum light), Point (torch / volcano), Spot (exhibit light)

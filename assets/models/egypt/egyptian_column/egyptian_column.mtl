@@ -1,0 +1,61 @@
+# File produced by Open Asset Import Library (https://www.assimp.org)
+# (assimp v6.0.0)
+
+newmtl aiStandardSurface1SG
+Kd 1 1 1
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+map_Kd textures/aiStandardSurface1SG_diffuse.jpeg
+
+newmtl aiStandardSurface5SG
+Kd 1 1 1
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+map_Kd textures/aiStandardSurface5SG_diffuse.png
+
+newmtl aiStandardSurface7SG
+Kd 1 1 1
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+map_Kd textures/aiStandardSurface7SG_diffuse.jpeg
+
+newmtl lambert1SG
+Kd 0.5 0.5 0.5
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 1
+
+newmtl pasted__aiStandardSurface6SG
+Kd 0.509802938 0.678077281 0.930981398
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+
+newmtl pasted__aiStandardSurface2SG
+Kd 1 1 1
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+
+newmtl aiStandardSurface6SG
+Kd 0.686685324 0.571124852 0.445201188
+Ks 0.1 0.1 0.1
+Ke 0 0 0
+d 1
+illum 2
+
+newmtl DefaultMaterial
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+

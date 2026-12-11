@@ -1,0 +1,11 @@
+Model Information:
+* title:	Egyptian Column
+* source:	https://sketchfab.com/3d-models/egyptian-column-288240111c3e4d68867b932448db1bb4
+* author:	miholecz (https://sketchfab.com/miholecz)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Egyptian Column" (https://sketchfab.com/3d-models/egyptian-column-288240111c3e4d68867b932448db1bb4) by miholecz (https://sketchfab.com/miholecz) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
