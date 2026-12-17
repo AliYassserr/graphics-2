@@ -38,7 +38,7 @@ void buildEgyptScene(Scene& scene)
     scene.objects.push_back(anubis);
 
     SceneObject eye = makeObject("Udjat eye", "udjat_eye", glm::vec3(0.0f, 1.5f, -9.5f), 0.0f, 3.0f);
-    makeInteractive(eye, InteractionType::Scale, 5.0f, 40.0f, glm::vec3(0.0f, 0.8f, 4.0f), glm::vec3(0.0f, 0.75f, 0.0f));
+    makeInteractive(eye, InteractionType::Scale, 5.0f, 40.0f, glm::vec3(2.6f, 0.7f, 2.6f), glm::vec3(0.0f, 0.75f, 0.0f));
     scene.objects.push_back(eye);
 
     SceneObject mask = makeObject("Tutankhamun mask", "tut_mask", glm::vec3(6.0f, 0.35f, -4.0f), 0.0f, 0.01f);
